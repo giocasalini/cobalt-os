@@ -28,8 +28,17 @@ before. Substitute your own `{owner}/{repo}` throughout.
 
 ## 1. Rename the project
 
-See the Quick start in [README.md](../../../README.md#quick-start). Three identity
-sites, and `just test-contract` fails when they disagree.
+The published name is the repository name. Three files carry it as a literal, and
+`just test-contract` fails when they disagree:
+
+- `Containerfile` — the `# Name:` comment and `ARG IMAGE_NAME`
+- `Justfile` — the `IMAGE_NAME` default
+- `artifacthub-repo.yml` — `repositoryID`
+
+Then grep for the old name to catch the prose and the examples, including the
+README. Also set `ARG IMAGE_VENDOR` in the `Containerfile` to your GitHub user or
+organization name, in lower case: builds on your own computer use it, while
+GitHub Actions uses the repository owner.
 
 ## 2. Enable Actions
 

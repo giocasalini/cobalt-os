@@ -12,8 +12,8 @@ It is built to be driven by hand or by an agent.
 
 ## What Makes this Raptor Different?
 
-Here are the changes from [Base Image Name]. This image is based on
-[Bluefin/Bazzite/Aurora/etc] and includes these customizations:
+This image is based on Fedora Kinoite, Fedora's atomic KDE Plasma desktop, and
+includes these customizations:
 
 ### Added Packages (Build-time)
 
@@ -83,8 +83,8 @@ _Last updated: [date]_
 
 ## Customize
 
-Pick your base image on the `Containerfile`'s `FROM` line; the template defaults
-to Fedora Silverblue. That line is the only place the base is chosen: `just build`
+Pick your base image on the `Containerfile`'s `FROM` line; cobalt-os uses
+Fedora Kinoite (KDE Plasma). That line is the only place the base is chosen: `just build`
 reads the image name and the tag from it, and the Fedora major comes from the
 base image itself during the build.
 

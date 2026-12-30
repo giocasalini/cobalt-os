@@ -62,6 +62,11 @@ references it. A package removed from the package phase may still arrive as a
 dependency or from an overlay; `bootc container lint` and the image build catch
 the obvious cases.
 
+A file that `projectbluefin/common` ships is dropped with an `--exclude` on the
+Common `rsync` in `build/10-overlay.sh`, which is how Chairlift and Report are
+left out. Exclude its `preinstall.d/*.Brewfile` too, or first login installs the
+app anyway.
+
 ## Validate
 
 ```bash

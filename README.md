@@ -26,7 +26,8 @@ includes these customizations:
 
 ### Removed or Disabled
 
-- List anything removed from the base image
+- Bluefin's Chairlift and Report apps, which `projectbluefin/common` would
+  otherwise add (excluded in `build/10-overlay.sh`)
 
 ### Configuration Changes
 

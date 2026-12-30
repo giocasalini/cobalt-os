@@ -17,7 +17,8 @@ includes these customizations:
 
 ### Added Packages (Build-time)
 
-- List the packages you install at build time
+- `just`, `gum`, `fzf`, `jq` and `uupd`, for `ujust` and automatic updates
+- `fuse` and `fuse-libs` (FUSE 2), so that older AppImages start
 
 ### Added Applications (Runtime)
 

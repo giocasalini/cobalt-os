@@ -14,6 +14,9 @@ set -euo pipefail
 #   gum   - interactive prompts used by the shared and custom ujust recipes
 #   fzf   - ujust --choose, without a first-use Homebrew download
 #   jq    - the ublue setup hooks and several recipes
+#   fuse, fuse-libs - FUSE 2 for AppImages built with the older runtime, which
+#           need libfuse.so.2 and the fusermount helper; Fedora's Atomic
+#           Desktops dropped both in Fedora 44
 #   uupd  - background update policy, from the ublue-os/packages COPR
 ###############################################################################
 
@@ -26,7 +29,7 @@ shopt -s nullglob
 
 echo "::group:: Install Default Packages"
 
-dnf5 install -y just gum fzf jq
+dnf5 install -y just gum fzf jq fuse fuse-libs
 
 echo "::endgroup::"
 

@@ -12,6 +12,7 @@ prefix auto-discovery. The numbers communicate intent.
 | `10-overlay.sh` | Overlays `projectbluefin/common`'s shared layer and the Brew integration, copies this template's declarations (Brewfiles, ujust recipes, Flatpak preinstalls, `/etc/skel` seeds), and enables the units that consume them. Installs no packages. |
 | `20-packages-and-services.sh` | Installs the default RPM and COPR packages and enables their services. Packages live here, not in the overlay phase, so an overlay edit cannot invalidate the package layer. |
 | `30-tailscale.sh` | Installs Tailscale from the vendor's RPM repository, removes the repository file, and enables `tailscaled`. Copy it as the pattern for any other third-party RPM repository. |
+| `35-gaming.sh` | Installs Steam from RPM Fusion, and Lutris, gamescope and MangoHud from Fedora, then removes the RPM Fusion repository. |
 | `90-cleanup.sh` | Finalises package and Flatpak sources, prunes build artifacts, and prepares for `bootc container lint`. |
 
 Helpers, not phases: `copr-helpers.sh` (sourced), `validate-brewfiles.sh`, and

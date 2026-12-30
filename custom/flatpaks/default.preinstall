@@ -21,6 +21,22 @@ Branch=stable
 [Flatpak Preinstall com.github.tchx84.Flatseal]
 Branch=stable
 
+# Office suite for documents, spreadsheets and presentations.
+[Flatpak Preinstall org.onlyoffice.desktopeditors]
+Branch=stable
+
+# Remote desktop client (RDP, VNC, SSH).
+[Flatpak Preinstall org.remmina.Remmina]
+Branch=stable
+
+# Voice, video and text chat.
+[Flatpak Preinstall com.discordapp.Discord]
+Branch=stable
+
+# Runs Windows software through Wine, one isolated environment per app.
+[Flatpak Preinstall com.usebottles.bottles]
+Branch=stable
+
 # Add another by appending a section, for example:
 #
 # [Flatpak Preinstall io.github.flattool.Warehouse]

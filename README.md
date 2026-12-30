@@ -19,6 +19,8 @@ includes these customizations:
 
 - `just`, `gum`, `fzf`, `jq` and `uupd`, for `ujust` and automatic updates
 - `fuse` and `fuse-libs` (FUSE 2), so that older AppImages start
+- `tailscale`, from Tailscale's own repository; run `sudo tailscale up` once to
+  join your tailnet
 
 ### Added Applications (Runtime)
 
@@ -32,7 +34,7 @@ includes these customizations:
 
 ### Configuration Changes
 
-- Systemd services enabled or disabled
+- `tailscaled.service` enabled at boot
 - Desktop environment changes
 - Other notable modifications
 

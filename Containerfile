@@ -106,6 +106,16 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build/20-packages-and-services.sh
 
+### MULTIMEDIA CODECS
+## Adds the codecs and hardware video drivers that Fedora leaves out, from RPM
+## Fusion. The repository is removed again in the same script.
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache/libdnf5 \
+    --mount=type=cache,dst=/var/cache/rpm-ostree \
+    --mount=type=tmpfs,dst=/boot \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/build/25-multimedia.sh
+
 ### TAILSCALE
 ## Installs Tailscale from the vendor repository and enables tailscaled. The
 ## repository is removed again in the same script; joining a tailnet is left to

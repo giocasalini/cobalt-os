@@ -19,6 +19,9 @@ includes these customizations:
 
 - `just`, `gum`, `fzf`, `jq` and `uupd`, for `ujust` and automatic updates
 - `fuse` and `fuse-libs` (FUSE 2), so that older AppImages start
+- Multimedia codecs and drivers from RPM Fusion (`build/25-multimedia.sh`): full
+  FFmpeg and GStreamer plugins, hardware video decoding on AMD and Intel GPUs,
+  HEIC photos and aptX Bluetooth audio
 - `tailscale`, from Tailscale's own repository; run `sudo tailscale up` once to
   join your tailnet
 

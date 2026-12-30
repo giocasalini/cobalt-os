@@ -48,6 +48,8 @@ exit 0
 STUB
 	chmod +x "${STUB_BIN}/syft"
 
+	# Pin the name so the assertions hold in a renamed fork.
+	export IMAGE_NAME=finpilot
 	export CALL_LOG
 	export PATH="${STUB_BIN}:${PATH}"
 	unset SYFT SYFT_STUB_FAIL

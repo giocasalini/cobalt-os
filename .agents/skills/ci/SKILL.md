@@ -213,6 +213,13 @@ it by name, so one recording stub catches both, and setting `SUDO_USER`
 short-circuits `_rootful_load_image`. The installer-build file was
 namespace-gated and skipped all 24 cases until issue #660.
 
+## Tests and the image name
+
+A test that runs a recipe without naming an image gets the Justfile's
+`IMAGE_NAME` default, which every fork renames. Export `IMAGE_NAME` in `setup()`
+and assert on that value; `tests/contract/identity_test.bats` checks the real
+name.
+
 ## Assertions that cannot fail
 
 bash exempts a `!`-negated command from `set -e`, so a bare `! grep …` that is

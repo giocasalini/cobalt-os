@@ -22,6 +22,8 @@ includes these customizations:
 - Multimedia codecs and drivers from RPM Fusion (`build/25-multimedia.sh`): full
   FFmpeg and GStreamer plugins, hardware video decoding on AMD and Intel GPUs,
   HEIC photos and aptX Bluetooth audio
+- `tailscale`, from Tailscale's own repository; run `sudo tailscale up` once to
+  join your tailnet
 
 ### Added Applications (Runtime)
 
@@ -35,7 +37,7 @@ includes these customizations:
 
 ### Configuration Changes
 
-- Systemd services enabled or disabled
+- `tailscaled.service` enabled at boot
 - Desktop environment changes
 - Other notable modifications
 

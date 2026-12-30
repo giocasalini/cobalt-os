@@ -21,9 +21,9 @@ Helpers, not phases: `copr-helpers.sh` (sourced), `validate-brewfiles.sh`, and
 Inactive until you activate them:
 
 - `30-tailscale.sh.example` — a third-party RPM repository done safely
-- `40-gnome-extensions.sh.example` — GNOME Shell extensions with a dconf override
+- `40-gnome-extensions.sh.example` — GNOME Shell extensions with a dconf override; needs a GNOME base, not the current Kinoite one
 - `50-nvidia.sh.example` — NVIDIA drivers and CDI container support
-- `60-desktop-swap.sh.example` — replacing the GNOME desktop
+- `60-desktop-swap.sh.example` — replacing the GNOME desktop; needs the Silverblue base, not the current Kinoite one
 
 To activate one, rename it off `.example` and add a `RUN` block to the
 Containerfile after the package phase and before the cleanup phase. Copy the

@@ -24,7 +24,7 @@ defines three things:
      branding, and the Brew/Flatpak/ujust plumbing
    - `ghcr.io/ublue-os/brew` — the Homebrew integration
 
-2. **Base image** — the `FROM` line. It defaults to Fedora Silverblue and is the
+2. **Base image** — the `FROM` line. It is Fedora Kinoite (KDE Plasma) and is the
    only place the base is chosen. `just build` reads the image name and tag from
    it; the Fedora major is read from the base image itself during the build.
 

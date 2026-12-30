@@ -49,7 +49,16 @@ echo "::group:: Overlay shared Common runtime files"
 # forking the file through custom/files, which would freeze every inherited
 # scope — is only worth doing once the image is signed with a key the policy
 # can name; a keyless GitHub Actions identity is unmatchable here.
-rsync -rvK /ctx/oci/common/shared/ /
+#
+# Chairlift and Report are Bluefin's own desktop apps, and this image does not
+# ship them. The patterns match by name at any depth: launchers, icons,
+# schemas, polkit actions, the Chairlift helper, and the preinstall.d Brewfiles
+# that would otherwise install both apps at first login.
+rsync -rvK \
+	--exclude='*chairlift*' \
+	--exclude='io.projectbluefin.Report*' \
+	--exclude='bluefin-report.Brewfile' \
+	/ctx/oci/common/shared/ /
 
 echo "::endgroup::"
 

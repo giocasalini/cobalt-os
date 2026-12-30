@@ -121,7 +121,7 @@ teardown() {
 	mapfile -t calls <"${RSYNC_LOG}"
 	# Order is the contract: every step writes over the one above it, so the
 	# template's own seams deliberately win over the inherited payloads.
-	[ "${calls[0]}" = "-rvK ${CTX}/oci/common/shared/ /" ]
+	[[ "${calls[0]}" == "-rvK "*" ${CTX}/oci/common/shared/ /" ]]
 	[ "${calls[1]}" = "-rvK ${CTX}/oci/brew/ /" ]
 	[[ "${calls[2]}" == *"${CTX}/custom/files/ /"* ]]
 	[[ "${calls[3]}" == *"${CTX}/custom/config/ ${SANDBOX}/etc/skel/.config/"* ]]
@@ -131,6 +131,46 @@ teardown() {
 	run grep -q 'common/bluefin' "${RSYNC_LOG}"
 	[ "$status" -eq 1 ]
 	! grep -q 'nvidia' "${RSYNC_LOG}"
+}
+
+@test "10-overlay: Bluefin's Chairlift and Report apps never reach the image" {
+	command -v /usr/bin/rsync >/dev/null || skip "rsync not installed"
+	local shared="${CTX}/oci/common/shared" dest="${TEST_ROOT}/dest" path
+	local dropped=(
+		usr/bin/chairlift-helper
+		usr/share/chairlift/config.yml
+		usr/share/applications/io.projectbluefin.chairlift.desktop
+		usr/share/applications/io.projectbluefin.Report.desktop
+		usr/share/glib-2.0/schemas/io.projectbluefin.chairlift.updates.gschema.xml
+		usr/share/icons/hicolor/symbolic/apps/io.projectbluefin.Report-symbolic.svg
+		usr/share/polkit-1/actions/io.projectbluefin.chairlift.bootc.policy
+		usr/share/ublue-os/homebrew/preinstall.d/chairlift.Brewfile
+		usr/share/ublue-os/homebrew/preinstall.d/bluefin-report.Brewfile
+	)
+	local kept=(
+		usr/bin/ujust
+		usr/share/ublue-os/homebrew/preinstall.d/system-cli.Brewfile
+	)
+	for path in "${dropped[@]}" "${kept[@]}"; do
+		mkdir -p "${shared}/$(dirname "${path}")"
+		printf 'x\n' >"${shared}/${path}"
+	done
+
+	run bash "${SCRIPT}"
+	[ "$status" -eq 0 ]
+
+	# Replay the recorded Common overlay with the real rsync, into a sandbox.
+	mkdir -p "${dest}"
+	read -r -a args < <(head -n1 "${RSYNC_LOG}")
+	[ "${args[-1]}" = "/" ]
+	/usr/bin/rsync "${args[@]:0:${#args[@]}-1}" "${dest}/"
+
+	for path in "${dropped[@]}"; do
+		[ ! -e "${dest}/${path}" ]
+	done
+	for path in "${kept[@]}"; do
+		[ -e "${dest}/${path}" ]
+	done
 }
 
 @test "10-overlay: custom/files mirrors the image root and drops its own README" {

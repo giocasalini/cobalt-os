@@ -17,7 +17,8 @@ includes these customizations:
 
 ### Added Packages (Build-time)
 
-- List the packages you install at build time
+- `just`, `gum`, `fzf`, `jq` and `uupd`, for `ujust` and automatic updates
+- `fuse` and `fuse-libs` (FUSE 2), so that older AppImages start
 
 ### Added Applications (Runtime)
 
@@ -26,7 +27,8 @@ includes these customizations:
 
 ### Removed or Disabled
 
-- List anything removed from the base image
+- Bluefin's Chairlift and Report apps, which `projectbluefin/common` would
+  otherwise add (excluded in `build/10-overlay.sh`)
 
 ### Configuration Changes
 

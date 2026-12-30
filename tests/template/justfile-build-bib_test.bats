@@ -52,6 +52,8 @@ setup() {
     cp "${REPO_ROOT}/iso/iso.toml" "${SANDBOX}/iso/iso.toml"
 
     export PATH="${STUB_BIN}:${PATH}"
+    # Pin the name so the assertions hold in a renamed fork.
+    export IMAGE_NAME=finpilot
     export PODMAN_LOG SUDO_LOG
 
     # What the `podman run --entrypoint /usr/bin/cat` of image-info.json

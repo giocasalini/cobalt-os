@@ -51,6 +51,8 @@ setup() {
 	done
 
 	export REAL_JUST LOGS
+	# Pin the name so the assertions hold in a renamed fork.
+	export IMAGE_NAME=finpilot
 	export VM_RAM=4096 VM_CPUS=3
 	export SS_BUSY_PORTS="" SS_MANY_SOCKETS=0 STUB_PODMAN_STATUS=0
 	unset DISPLAY WAYLAND_DISPLAY QEMU_IMAGE

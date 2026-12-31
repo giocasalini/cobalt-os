@@ -33,6 +33,11 @@ Branch=stable
 [Flatpak Preinstall com.usebottles.bottles]
 Branch=stable
 
+# Manage Distrobox containers graphically. Distrobox itself comes from
+# custom/brew/default.Brewfile.
+[Flatpak Preinstall com.ranfdev.DistroShelf]
+Branch=stable
+
 # Add another by appending a section, for example:
 #
 # [Flatpak Preinstall io.github.flattool.Warehouse]

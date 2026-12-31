@@ -24,11 +24,15 @@ includes these customizations:
   HEIC photos and aptX Bluetooth audio
 - `tailscale`, from Tailscale's own repository; run `sudo tailscale up` once to
   join your tailnet
+- `steam`, `lutris`, `gamescope` and `mangohud`, for gaming
+  (`build/35-gaming.sh`); Steam comes from RPM Fusion
 
 ### Added Applications (Runtime)
 
-- **CLI tools (Homebrew)**: list them
-- **GUI apps (Flatpak)**: list them
+- **CLI tools (Homebrew)**: `onedrive-cli`, the OneDrive sync client; run
+  `ujust install-default-apps` to install it, then `onedrive` to sign in
+- **GUI apps (Flatpak)**: Thunderbird, Flatseal, ONLYOFFICE, Remmina, Discord and
+  Bottles, installed on first boot
 
 ### Removed or Disabled
 

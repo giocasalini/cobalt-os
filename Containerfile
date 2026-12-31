@@ -51,7 +51,7 @@ COPY --from=brew /system_files /oci/brew
 
 # Base Image - KDE Plasma included (Fedora official OSTree desktop)
 # Renovate will keep the digest pin up to date.
-FROM quay.io/fedora-ostree-desktops/kinoite:45@sha256:9e3306ee4dcf27dca698cd5b6dbc31ab176718259f8e6763ecaebad403fe9ad1
+FROM quay.io/fedora-ostree-desktops/kinoite:45@sha256:f800da734bbd5aa6f969e73aa3cc486885775ba3a176f36d4526fcb7a6e1f537
 
 # Image identity - these define how bootc, fastfetch, and the ublue ecosystem
 # recognize your image. Change these to match your project name.

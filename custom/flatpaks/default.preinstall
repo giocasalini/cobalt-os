@@ -12,10 +12,6 @@
 # App IDs are listed at https://flathub.org/ and verified by
 # `just validate-flatpaks` before a change can land.
 
-# Email, calendar and newsgroup client. Fedora ships no mail client by default.
-[Flatpak Preinstall org.mozilla.Thunderbird]
-Branch=stable
-
 # Audit and restrict the permissions of installed Flatpaks. There is no RPM
 # equivalent, so this only makes sense as a Flatpak.
 [Flatpak Preinstall com.github.tchx84.Flatseal]
@@ -35,6 +31,11 @@ Branch=stable
 
 # Runs Windows software through Wine, one isolated environment per app.
 [Flatpak Preinstall com.usebottles.bottles]
+Branch=stable
+
+# Manage Distrobox containers graphically. Distrobox itself comes from
+# custom/brew/default.Brewfile.
+[Flatpak Preinstall com.ranfdev.DistroShelf]
 Branch=stable
 
 # Add another by appending a section, for example:

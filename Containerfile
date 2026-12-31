@@ -10,7 +10,7 @@
 #
 # Two other files carry the name as a literal: the Justfile's IMAGE_NAME default
 # and artifacthub-repo.yml's repositoryID. tests/contract/identity_test.bats
-# fails when the three disagree. See "Quick start" in README.md.
+# fails when the three disagree. See .agents/skills/onboarding.
 ###############################################################################
 
 ###############################################################################

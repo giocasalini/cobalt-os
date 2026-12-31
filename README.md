@@ -1,19 +1,48 @@
-# finpilot
+# cobalt-os
 
-A template for building your own bootc operating system image, assembled the
-same way Bluefin, Aurora, and Bluefin LTS are: from shared OCI layers rather
-than by modifying an existing image. The desktop configuration comes from
-[`projectbluefin/common`](https://github.com/projectbluefin/common), Homebrew
-from [`ublue-os/brew`](https://github.com/ublue-os/brew), and the rest is yours.
+A Linux desktop based on [Fedora Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/)
+45, Fedora's atomic KDE Plasma desktop, with multimedia codecs, Tailscale and
+Homebrew already set up. The whole system is one
+[bootc](https://containers.github.io/bootc/) image: it updates in the background,
+and you can go back to the previous version if an update goes wrong.
 
-It is built to be driven by hand or by an agent.
+> **Status:** in testing. Only `:stable-testing` is published so far; the first
+> `:stable` image arrives with the first [promotion](#releases).
 
-> Be the one who moves, not the one who is moved.
+## Install
 
-## What Makes this Raptor Different?
+On a computer that already runs a Fedora Atomic desktop, preferably Kinoite so
+that no GNOME settings are left behind, switch to the image and restart:
 
-This image is based on Fedora Kinoite, Fedora's atomic KDE Plasma desktop, and
-includes these customizations:
+```bash
+sudo bootc switch --transport registry ghcr.io/giocasalini/cobalt-os:stable-testing
+sudo systemctl reboot
+```
+
+To return to the system you had before, run `sudo bootc rollback` and restart.
+
+There is no ready-made ISO to download. You can build one yourself; see
+[Build and test locally](#build-and-test-locally).
+
+### First boot
+
+The first boot unpacks Homebrew and installs the Flatpak apps. The apps need a
+network connection, so if they are missing, connect and restart. Check progress
+with `systemctl status brew-setup.service` and
+`systemctl status flatpak-preinstall.service`.
+
+### Commands
+
+Run `ujust` to list every command. The ones defined in this repository are:
+
+```bash
+ujust install-default-apps    # Homebrew: the default Brewfile
+ujust install-dev-tools       # Homebrew: the development Brewfile (empty for now)
+ujust configure-dev-groups    # add yourself to the docker and libvirt groups
+ujust install-config          # re-apply the image defaults, backing up yours
+```
+
+## What's in the image
 
 ### Added Packages (Build-time)
 
@@ -38,76 +67,48 @@ includes these customizations:
 
 - Bluefin's Chairlift and Report apps, which `projectbluefin/common` would
   otherwise add (excluded in `build/10-overlay.sh`)
+- NVIDIA drivers are not included
 
-### Configuration Changes
+### Services
 
-- `tailscaled.service` enabled at boot
-- Desktop environment changes
-- Other notable modifications
+- `uupd` updates the system on a schedule; laptops update when on AC power
+- `tailscaled.service` and `podman.socket` are enabled at boot
+- Homebrew updates itself and its packages on a timer
 
-_Last updated: [date]_
+> Update this section whenever you add or remove a package, app, or service.
 
-> This section is what tells your users how your image differs from its base.
-> Update it whenever you add or remove a package, app, or service.
+## How it is built
 
-## Quick start
+The image is assembled from shared OCI layers, the way Bluefin and Aurora are:
 
-1. **Create your repository** — "Use this template" on GitHub.
-2. **Rename the project.** The published name is your repository name. Three
-   files carry it as a literal, and `just test-contract` fails if they disagree:
+- **Base** — `quay.io/fedora-ostree-desktops/kinoite`, chosen on the
+  `Containerfile`'s `FROM` line
+- **Shared runtime** — [`projectbluefin/common`](https://github.com/projectbluefin/common),
+  for `ujust`, first-boot setup and the update policy
+- **Homebrew** — [`ublue-os/brew`](https://github.com/ublue-os/brew)
+- **Everything else** — `build/` and `custom/` in this repository
 
-   - `Containerfile` — the `# Name:` comment and `ARG IMAGE_NAME`
-   - `Justfile` — the `IMAGE_NAME` default
-   - `artifacthub-repo.yml` — `repositoryID`
-
-   Grep for `finpilot` afterwards to catch the prose and the examples.
-
-   Also set `ARG IMAGE_VENDOR` in the `Containerfile` to your GitHub user or
-   organization name, in lower case. Builds on your own computer use it; GitHub
-   Actions uses the repository owner.
-3. **Finish setup.** [The `onboarding` skill](.agents/skills/onboarding/SKILL.md)
-   carries the rest — enabling Actions, auto-merge and workflow permissions, the
-   Renovate token, the `stable` branch, branch protection on both branches, and
-   the labels. Every step has a `gh` command and a GitHub-website route, and the
-   skill ends by auditing that each setting matches.
-
-## What's included
-
-**Build system**
-
-- A build on every push to `main`, publishing `:stable-testing`
-- Renovate through `projectbluefin/actions`, updating pinned actions and image
-  digests every six hours
-- Images older than 90 days pruned automatically, never the current `:stable` or
-  `:stable-testing`
-- Pull requests validated for shellcheck, hadolint, Brewfiles, Flatpaks,
-  Justfiles, and Renovate config
-- Keyless OIDC signing on every published image, enforced at promotion
-  ([where the signature is checked](#where-the-signature-is-checked))
-
-**Runtime**
-
-- Homebrew, pre-staged at build time and unpacked on first boot
-- Flatpaks declared in `custom/flatpaks/`, installed on first boot
-- `ujust` shortcuts for the Brewfiles and for re-applying configuration
-- `uupd` for scheduled system updates
+GitHub Actions builds, signs and publishes the image on every push to `main`, and
+checks every pull request first. Renovate looks for updates to the pinned images
+and actions every six hours. Images older than 90 days are deleted, except the
+current `:stable` and `:stable-testing`.
 
 ## Customize
 
-Pick your base image on the `Containerfile`'s `FROM` line; cobalt-os uses
-Fedora Kinoite (KDE Plasma). That line is the only place the base is chosen: `just build`
-reads the image name and the tag from it, and the Fedora major comes from the
-base image itself during the build.
+Where to add things:
 
-Then add to your image:
-
-- **System packages** — `build/20-packages-and-services.sh` ([guide](build/README.md))
+- **System packages** — `build/20-packages-and-services.sh` ([guide](build/README.md));
+  software from another repository gets its own script, like `build/30-tailscale.sh`
 - **CLI tools** — `custom/brew/` ([guide](custom/brew/README.md))
 - **GUI apps** — `custom/flatpaks/` ([guide](custom/flatpaks/README.md))
 - **Commands** — `custom/ujust/` ([guide](custom/ujust/README.md))
 
 [The `customize` skill](.agents/skills/customize/SKILL.md) decides which of
 those a given package belongs in.
+
+The `FROM` line in the `Containerfile` is the only place the base is chosen.
+`just build` reads the image name and tag from it, and the Fedora version comes
+from the base image itself.
 
 ## Releases
 
@@ -133,9 +134,9 @@ key to generate or store.
 
 ```bash
 cosign verify \
-  --certificate-identity-regexp="https://github.com/your-username/your-repo-name/.github/workflows/" \
+  --certificate-identity-regexp="https://github.com/giocasalini/cobalt-os/.github/workflows/" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
-  ghcr.io/your-username/your-repo-name:stable
+  ghcr.io/giocasalini/cobalt-os:stable-testing
 ```
 
 Unsigned images fail the promotion gate, so `main → stable` reports
@@ -169,37 +170,21 @@ install before shipping it: a scope that does not match turns `bootc upgrade`
 into a hard refusal. `tests/contract/image-signing_test.bats` holds the two
 sides together, so changing one without the other fails the suite.
 
-## Using your image
+## Build and test locally
 
-Switch to a built image:
-
-```bash
-sudo bootc switch --transport registry ghcr.io/your-username/your-repo-name:stable-testing
-sudo systemctl reboot
-```
-
-Then, as your user:
-
-```bash
-ujust install-default-apps    # Homebrew: the default Brewfile
-ujust install-dev-tools       # Homebrew: the development Brewfile
-ujust configure-dev-groups    # add yourself to docker and libvirt
-ujust install-config          # re-apply the image defaults, backing up yours
-```
-
-First boot unpacks Homebrew and installs the declared Flatpaks; both need a
-network connection. Check them with `systemctl status brew-setup.service` and
-`systemctl status flatpak-preinstall.service`.
-
-## Local testing
+You need Linux with Podman and [`just`](https://just.systems/), and a few tens of
+GB of free disk space.
 
 ```bash
 just build            # build the container image
-just build-qcow2      # build a QCOW2 disk image
-just run-vm-qcow2     # boot it in a VM (QEMU, or a browser console when QEMU is not installed)
+just build-qcow2      # turn it into a QCOW2 virtual disk
+just run-vm-qcow2     # boot the disk in a VM (QEMU, or a browser console when QEMU is not installed)
 just build-iso        # build an installer ISO
 just test-unit        # run the test suite
 ```
+
+The virtual disk is written to `output/qcow2/disk.qcow2`, so you can also import
+it into GNOME Boxes or virt-manager. The installer ISO has not been tested yet.
 
 ## Troubleshooting
 
@@ -213,17 +198,17 @@ surprises:
 - **No `brew`.** `brew-setup.service` unpacks Homebrew on first boot; check its
   status before reaching for a reinstall.
 
-## Community
-
-- [Universal Blue Discord](https://discord.gg/WEu6BdFEtp)
-- [bootc discussions](https://github.com/bootc-dev/bootc/discussions)
-
 ## Learn more
 
-- [Universal Blue](https://universal-blue.org/)
+- [Fedora Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/)
 - [bootc](https://containers.github.io/bootc/)
-- [Project Bluefin contributing guide](https://docs.projectbluefin.io/contributing/)
+- [Universal Blue](https://universal-blue.org/) and its
+  [Discord](https://discord.gg/WEu6BdFEtp)
+- [Project Bluefin](https://projectbluefin.io/), whose
+  [finpilot](https://github.com/projectbluefin/finpilot) template this repository
+  started from
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). The code is under the
+[Apache 2.0 license](LICENSE).

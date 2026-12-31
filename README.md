@@ -60,8 +60,8 @@ ujust install-config          # re-apply the image defaults, backing up yours
 
 - **CLI tools (Homebrew)**: `onedrive-cli`, the OneDrive sync client; run
   `ujust install-default-apps` to install it, then `onedrive` to sign in
-- **GUI apps (Flatpak)**: Thunderbird, Flatseal, ONLYOFFICE, Remmina, Discord and
-  Bottles, installed on first boot
+- **GUI apps (Flatpak)**: Flatseal, ONLYOFFICE, Remmina, Discord and Bottles,
+  installed on first boot
 
 ### Removed or Disabled
 

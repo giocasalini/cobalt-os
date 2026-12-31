@@ -33,6 +33,10 @@ phase map.
 Prefer a package the base already ships. When a COPR is unavoidable,
 `copr_install_isolated` enables and disables it for you.
 
+To ship a package for both 64-bit and 32-bit, name each architecture
+(`mangohud.x86_64 mangohud.i686`). With `mangohud mangohud.i686`, `dnf5` installs
+only the 32-bit one and still succeeds.
+
 ### Homebrew
 
 Brewfiles in `custom/brew/`, plus a `ujust` recipe so users install it by name.

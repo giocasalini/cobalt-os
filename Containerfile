@@ -36,7 +36,7 @@
 
 # OCI context images - imported below and pinned directly in their FROM lines.
 # The base image is pinned in the FROM line below and updated by Renovate.
-FROM ghcr.io/projectbluefin/common:latest@sha256:168e7e5a721b1ac782a17689e8446e8c3f9afa2c5d7e1a079a3ef3dd112b33fd AS common
+FROM ghcr.io/projectbluefin/common:latest@sha256:97a84cc3c2e3d77e3afa73d9196f707092fcc259b0e62106f0569e28ffe94838 AS common
 FROM ghcr.io/ublue-os/brew:latest@sha256:4f76d1863640cfadda2a9ac44a7617b44df2422f68e3c2309e6b212676307ff6 AS brew
 
 # Context stage - combine local and imported OCI container resources
@@ -51,7 +51,7 @@ COPY --from=brew /system_files /oci/brew
 
 # Base Image - KDE Plasma included (Fedora official OSTree desktop)
 # Renovate will keep the digest pin up to date.
-FROM quay.io/fedora-ostree-desktops/kinoite:45@sha256:9e3306ee4dcf27dca698cd5b6dbc31ab176718259f8e6763ecaebad403fe9ad1
+FROM quay.io/fedora-ostree-desktops/kinoite:45@sha256:f800da734bbd5aa6f969e73aa3cc486885775ba3a176f36d4526fcb7a6e1f537
 
 # Image identity - these define how bootc, fastfetch, and the ublue ecosystem
 # recognize your image. Change these to match your project name.
@@ -126,6 +126,16 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/boot \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build/30-tailscale.sh
+
+### GAMING
+## Installs Steam (from RPM Fusion), Lutris, gamescope and MangoHud. The
+## repository is removed again in the same script.
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache/libdnf5 \
+    --mount=type=cache,dst=/var/cache/rpm-ostree \
+    --mount=type=tmpfs,dst=/boot \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/build/35-gaming.sh
 
 ### CLEANUP
 ## Finalises package and Flatpak sources, then prunes build artifacts before

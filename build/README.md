@@ -13,6 +13,7 @@ prefix auto-discovery. The numbers communicate intent.
 | `20-packages-and-services.sh` | Installs the default RPM and COPR packages and enables their services. Packages live here, not in the overlay phase, so an overlay edit cannot invalidate the package layer. |
 | `25-multimedia.sh` | Installs the codecs and hardware video drivers Fedora leaves out, from RPM Fusion, then removes the repository. |
 | `30-tailscale.sh` | Installs Tailscale from the vendor's RPM repository, removes the repository file, and enables `tailscaled`. Copy it as the pattern for any other third-party RPM repository. |
+| `35-gaming.sh` | Installs Steam from RPM Fusion, and Lutris, gamescope and MangoHud from Fedora, then removes the RPM Fusion repository. |
 | `90-cleanup.sh` | Finalises package and Flatpak sources, prunes build artifacts, and prepares for `bootc container lint`. |
 
 Helpers, not phases: `copr-helpers.sh` (sourced), `validate-brewfiles.sh`, and
